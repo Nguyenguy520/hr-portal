@@ -1,0 +1,85 @@
+/* Global App Shell Layout */
+
+:root {
+  --sidebar-width: 240px;
+  --sidebar-bg: #0f172a; /* slate-900 */
+  --sidebar-fg: #e2e8f0; /* slate-200 */
+  --sidebar-fg-muted: #94a3b8; /* slate-400 */
+  --content-bg: #f8fafc; /* slate-50 */
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #ffffff;
+  border-bottom: 1px solid #eef2f7;
+}
+
+.brand {
+  font-weight: 800;
+  color: #111827;
+  text-decoration: none;
+  margin-left: .25rem;
+}
+.brand:hover { text-decoration: underline; }
+
+.app-shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    'header header'
+    'sidebar content';
+  min-height: 100vh;
+  background: var(--content-bg);
+}
+
+.sidebar {
+  grid-area: sidebar;
+  background: var(--sidebar-bg);
+  color: var(--sidebar-fg);
+  padding: .75rem .5rem;
+}
+
+.sidebar nav { display: flex; flex-direction: column; gap: .25rem; }
+.sidebar a {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .6rem .75rem; border-radius: .5rem;
+  color: var(--sidebar-fg-muted); text-decoration: none;
+}
+.sidebar a i { width: 1rem; text-align: center; }
+.sidebar a:hover, .sidebar a.active { background: rgba(255,255,255,.08); color: var(--sidebar-fg); }
+
+.content {
+  grid-area: content;
+  padding: 1rem;
+}
+
+/* Global loader overlay */
+.global-loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.6);
+  z-index: 2000;
+}
+
+:host ::ng-deep .global-loader .p-progress-spinner {
+  width: 56px;
+  height: 56px;
+}
+
+/* Collapsed sidebar */
+.sidebar-collapsed .sidebar { width: 64px; }
+.sidebar-collapsed .sidebar span { display: none; }
+.sidebar-collapsed { grid-template-columns: 64px 1fr; }
+
+/* Responsive */
+@media (max-width: 992px) {
+  .app-shell { grid-template-columns: 0 1fr; }
+  .sidebar { position: fixed; inset: 64px auto 0 0; width: var(--sidebar-width); transform: translateX(-100%); transition: transform .2s ease; }
+  .sidebar-collapsed .sidebar { transform: translateX(0); }
+}
